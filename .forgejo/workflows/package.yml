@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   package:
-    runs-on: bare-metal
+    runs-on: docker
 
     container:
       image: node:20-bookworm
