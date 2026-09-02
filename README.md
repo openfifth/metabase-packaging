@@ -33,7 +33,7 @@ The workflow is `.forgejo/workflows/package.yml`.
 It runs:
 
 - on pushes to `main` (useful if we're changing the packaging process without any actual release happening),
-- every six hours,
+- every 24 hours,
 - manually via `workflow_dispatch`.
 
 
