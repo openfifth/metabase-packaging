@@ -17,7 +17,7 @@ trap 'rm -f "$response"' EXIT
 
 status="$({
   curl \
-    --http1.1 \
+    --connect-to "${host}:443:git.openfifth.co.uk:443" \
     --silent \
     --show-error \
     --user "${FORGEJO_PACKAGE_USER}:${FORGEJO_PACKAGE_TOKEN}" \
