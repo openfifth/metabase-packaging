@@ -82,18 +82,29 @@ jobs:
 
       - name: Publish package
         if: steps.release.outputs.build == 'true'
+        env:
+          PACKAGING_TOKEN: ${{ secrets.PACKAGING_TOKEN }}
         run: |
           set -euo pipefail
+          source ./packaging.conf
 
           deb="$(find dist -maxdepth 1 -name 'metabase_*_all.deb' -print -quit)"
 
           test -n "$deb"
           test -s "$deb"
 
+          host="${FORGEJO_BASE_URL#*://}"
+          host="${host%%/*}"
+
+          url="${FORGEJO_BASE_URL%/}/api/packages/${FORGEJO_ORG}/debian/pool/${FORGEJO_SUITE}/${FORGEJO_COMPONENT}/upload"
+
           curl \
+            --http1.1 \
+            --connect-to "${host}:443:git.openfifth.co.uk:443" \
             --user-agent 'git' \
             --fail-with-body \
             --retry 3 \
-            --user "git:${{ secrets.PACKAGING_TOKEN }}" \
+            --user "git:${PACKAGING_TOKEN}" \
             --upload-file "$deb" \
-            "https://git.openfifth.co.uk/api/packages/openfifth/debian/pool/Metabase/main/upload"
+            --write-out '\nHTTP %{http_code} via %{remote_ip} (HTTP/%{http_version})\n' \
+            "$url"
