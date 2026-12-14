@@ -99,8 +99,6 @@ jobs:
           url="${FORGEJO_BASE_URL%/}/api/packages/${FORGEJO_ORG}/debian/pool/${FORGEJO_SUITE}/${FORGEJO_COMPONENT}/upload"
 
           curl \
-            --http1.1 \
-            --connect-to "${host}:443:git.openfifth.co.uk:443" \
             --user-agent 'git' \
             --fail-with-body \
             --retry 3 \
